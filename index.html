@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Fog 1.21.1 Fabric: мод на настраиваемый туман, скачать</title>
+<meta name="description" content="Custom Fog — клиентский мод для Minecraft 1.21.1 (Fabric): настройка густоты и мягкости тумана. Скачать бесплатно.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #eef0ee; --surface: #ffffff; --text: #1d2321; --muted: #5d6965;
+    --line: #d5dad7; --accent: #3f6b5b; --accent-text: #ffffff; --fog: 238,240,238;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816; --surface: #1c2220; --text: #e4e9e6; --muted: #98a59f;
+      --line: #2d3532; --accent: #7fb09d; --accent-text: #101513; --fog: 20,24,22;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 52px; }
+  header.top b { font-weight: 650; }
+  header.top span { color: var(--muted); font-size: 14px; }
+
+  .head { display: flex; gap: 20px; align-items: center; padding: 32px 0 20px; flex-wrap: wrap; }
+  .head img { width: 96px; height: 96px; border-radius: 12px; image-rendering: pixelated; border: 1px solid var(--line); }
+  .head h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+  .head p { margin: 4px 0 0; color: var(--muted); max-width: 52ch; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tags i { font-style: normal; font-size: 13px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+
+  .layout { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; padding-bottom: 48px; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 20px; }
+  .box h2 { margin: 0 0 10px; font-size: 1.15rem; }
+  .box p { margin: 0 0 10px; max-width: 70ch; }
+  .box ul, .box ol { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 4px; }
+
+  .btn { display: block; text-align: center; background: var(--accent); color: var(--accent-text); text-decoration: none;
+         padding: 12px 16px; border-radius: 8px; font-weight: 650; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible, input[type=range]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  dl { margin: 14px 0 0; font-size: 14px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+  dt { color: var(--muted); } dd { margin: 0; text-align: right; }
+
+  figure { margin: 0 0 16px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .log h3 { margin: 14px 0 2px; font-size: 1rem; }
+  .log small { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 0 0 6px; max-width: 70ch; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><b>Custom Fog</b><span>Моды для Minecraft</span></div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <img src="icon.png" alt="Иконка мода Custom Fog">
+    <div>
+      <h1>Custom Fog</h1>
+      <p>Настраиваемый туман для Minecraft: плотность и мягкость границы меняются прямо в настройках игры.</p>
+      <div class="tags"><i>1.21.1</i><i>Fabric</i><i>Клиент</i><i>Атмосфера</i></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <section class="box">
+        <h2>О моде</h2>
+        <p>Ванильный туман Minecraft почти не настраивается, а большинство модов на него либо капризничают, либо требуют десятки параметров. Custom Fog делает одно: добавляет в настройки два ползунка.</p>
+        <p>Густота задаёт, как далеко видно. Мягкость определяет, будет ли граница тумана резкой или растворится плавно. Под водой, в лаве и при эффектах слепоты и тьмы остаётся обычный туман.</p>
+        <p>Это ранняя версия. Часть возможностей может работать нестабильно.</p>
+      </section>
+
+      <section class="box">
+        <h2>Скриншоты</h2>
+        <figure>
+          <img src="fog-min.jpg" alt="Минимальная густота тумана" loading="lazy">
+          <figcaption>Минимальная густота</figcaption>
+        </figure>
+        <figure>
+          <img src="fog-mid.jpg" alt="Средняя густота тумана" loading="lazy">
+          <figcaption>Средняя густота</figcaption>
+        </figure>
+        <figure>
+          <img src="fog-max.jpg" alt="Максимальная густота тумана" loading="lazy">
+          <figcaption>Максимальная густота</figcaption>
+        </figure>
+      </section>
+
+      <section class="box">
+        <h2>Как установить</h2>
+        <ol>
+          <li>Установите Fabric Loader для Minecraft 1.21.1 (fabricmc.net/use).</li>
+          <li>Скачайте Fabric API для 1.21.1 и положите его в папку <code>mods</code>.</li>
+          <li>Положите туда же файл Custom Fog.</li>
+          <li>Запустите игру. Настройки тумана находятся в меню «Настройки», кнопка «Custom Fog» в правом верхнем углу.</li>
+        </ol>
+      </section>
+
+      <section class="box log">
+        <h2>Список изменений</h2>
+        <h3>1.0.0 <small>Fabric, 1.21.1</small></h3>
+        <p>Первый публичный выпуск: ползунки густоты и мягкости, сохранение настроек.</p>
+        <h3>0.9.2 <small>удалена автором</small></h3>
+        <p>Версия снята с публикации.</p>
+      </section>
+    </div>
+
+    <aside>
+      <section class="box">
+        <a class="btn" href="customfog-1.21.1-fabric-1.0.0.jar" download>Скачать 1.0.0</a>
+        <dl>
+          <div><dt>Версия игры</dt><dd>1.21.1</dd></div>
+          <div><dt>Загрузчик</dt><dd>Fabric</dd></div>
+          <div><dt>Требуется</dt><dd>Fabric API</dd></div>
+          <div><dt>Размер</dt><dd>84 КБ</dd></div>
+          <div><dt>Лицензия</dt><dd>CC0-1.0</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Custom Fog не связан с Mojang и Microsoft. Minecraft является торговой маркой Mojang AB.</p>
+    <!-- Строку ниже оставь: она предупреждает о теме. Поменяй текст, если хочешь. -->
+    <p>В моде есть тексты о потере близкого человека.</p>
+  </div>
+</footer>
+</body>
+</html>
